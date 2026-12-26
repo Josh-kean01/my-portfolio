@@ -78,7 +78,7 @@ class InteractionSoundEngine {
   }
 }
 
-export const useInteractionSounds = () => {
+export const useInteractionSounds = (enabled = true) => {
   useEffect(() => {
     const engine = new InteractionSoundEngine();
     let lastHoverTarget: Element | null = null;
@@ -97,6 +97,11 @@ export const useInteractionSounds = () => {
       if (target) engine.play("click");
     };
 
+    if (!enabled) {
+      engine.dispose();
+      return;
+    }
+
     document.addEventListener("pointerover", onPointerOver);
     document.addEventListener("click", onClick);
     return () => {
@@ -104,5 +109,5 @@ export const useInteractionSounds = () => {
       document.removeEventListener("click", onClick);
       engine.dispose();
     };
-  }, []);
+  }, [enabled]);
 };

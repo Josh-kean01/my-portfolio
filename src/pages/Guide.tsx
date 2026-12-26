@@ -118,7 +118,7 @@ const Guide = () => {
   const questionCount = topics.reduce((total, topic) => total + topic.questions.length, 0);
 
   return (
-    <div className="min-h-screen px-6 pb-24 pt-10 text-primary dark:text-white md:px-12 md:pt-16 lg:px-16">
+    <div className="page-route-gutter min-h-screen pb-24 pt-10 text-primary dark:text-white md:pt-16">
       <header className="mx-auto max-w-6xl">
         <div className="mb-8 flex items-center justify-end text-xs font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
           <Link to="/" className="normal-case tracking-normal hover:text-primary dark:hover:text-white">JoshTheFrontendGuy ↗</Link>

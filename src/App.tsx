@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { Routes, Route, useLocation, Link, BrowserRouter } from "react-router-dom";
-import { Menu, X, Moon, Sun } from "lucide-react";
+import { Menu, X, Moon, Sun, Volume2, VolumeX, ArrowUpRight } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 
 import Home from "@/pages/Home";
@@ -18,6 +18,8 @@ import Blog from "@/pages/Blog";
 import BlogDetail from "@/pages/BlogDetail";
 import Noise from "@/components/Noise";
 import { getPageMetadata } from "@/seo/metadata";
+
+const SOUND_ENABLED_KEY = "interaction-sounds-enabled";
 
 const setMetaContent = (attribute: "name" | "property", key: string, content: string) => {
   let meta = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
@@ -74,7 +76,7 @@ const RouteMetadata = () => {
 };
 
 const NotFound = () => (
-  <section className="flex min-h-[60vh] flex-col items-start justify-center px-6 py-16 md:px-12 lg:px-16">
+  <section className="page-route-gutter flex min-h-[60vh] flex-col items-start justify-center py-16">
     <span className="mb-3 text-xs font-semibold uppercase tracking-widest text-gray-400">
       404 · Page not found
     </span>
@@ -118,6 +120,8 @@ type SidebarProps = {
   setMobileMenuOpen: (v: boolean) => void;
   isDark: boolean;
   toggleTheme: () => void;
+  soundEnabled: boolean;
+  setSoundEnabled: (enabled: boolean) => void;
 };
 
 const Sidebar = ({
@@ -125,8 +129,31 @@ const Sidebar = ({
   setMobileMenuOpen,
   isDark,
   toggleTheme,
+  soundEnabled,
+  setSoundEnabled,
 }: SidebarProps) => {
   const location = useLocation();
+  const [topbarHidden, setTopbarHidden] = useState(false);
+
+  useEffect(() => {
+    let previousScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const distance = currentScrollY - previousScrollY;
+
+      if (currentScrollY < 24 || distance < -3) {
+        setTopbarHidden(false);
+      } else if (distance > 3 && currentScrollY > 72 && !mobileMenuOpen) {
+        setTopbarHidden(true);
+      }
+
+      previousScrollY = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [mobileMenuOpen]);
 
   const links = [
     { name: "Home", path: "/" },
@@ -141,25 +168,57 @@ const Sidebar = ({
 
   return (
     <>
-      {/* Mobile Header */}
-      <div className="mobile-sticky-header md:hidden sticky top-0 left-0 w-full z-40 px-5 py-4 flex justify-between items-center bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-border-light dark:border-border-dark">
-        <Noise />
-        <Link to="/" aria-label="Home" className="font-display font-bold text-lg tracking-tight">
-          JA.
-        </Link>
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="p-2 text-primary dark:text-white"
-          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileMenuOpen}
-        >
-          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
+      <header className={`site-topbar${topbarHidden && !mobileMenuOpen ? " is-hidden" : ""}`}>
+        <div className="site-topbar-group site-topbar-main">
+          <Noise />
+          <nav className="site-topbar-nav" aria-label="Main navigation">
+            {links.filter((link) => link.name !== "Contact").map((link) => (
+              <Link
+                key={link.name}
+                to={link.path}
+                aria-current={isCurrentPage(link.path) ? "page" : undefined}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`site-topbar-link ${isCurrentPage(link.path) ? "is-active" : ""}`}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <Link to="/" aria-label="Joshua Adekunle home" className="site-topbar-group site-topbar-brand">JA<span>.</span></Link>
+        <div className="site-topbar-group site-topbar-actions">
+          <button
+            type="button"
+            className="site-topbar-icon"
+            aria-label={soundEnabled ? "Mute interface sounds" : "Enable interface sounds"}
+            aria-pressed={soundEnabled}
+            onClick={() => setSoundEnabled(!soundEnabled)}
+          >
+            {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
+          </button>
+          <button
+            type="button"
+            className="site-topbar-icon"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+          >
+            {isDark ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
+          <Link className="site-topbar-contact" to="/contact">Contact <ArrowUpRight size={13} /></Link>
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="site-topbar-menu"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </header>
 
       {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-30 bg-background-light dark:bg-background-dark pt-20 px-5 h-full">
+        <div className="site-mobile-menu md:hidden fixed inset-0 z-30 bg-background-light dark:bg-background-dark pt-20 px-5 h-full">
           <Noise />
           <nav className="flex flex-col gap-6 font-display py-4">
             {links.map((link) => (
@@ -191,39 +250,6 @@ const Sidebar = ({
         </div>
       )}
 
-      {/* Desktop Sidebar */}
-      <aside className="hidden md:flex fixed left-0 top-0 bottom-0 w-[var(--sidebar-width)] flex-col justify-between items-center py-4 xl:py-5 2xl:py-6 border-r border-border-light dark:border-border-dark z-40 bg-background-light dark:bg-background-dark">
-        <div className="absolute inset-0 z-0">
-          <Noise />
-        </div>
-        <div className="h-20 xl:h-24 2xl:h-32 w-px bg-primary dark:bg-white/20 my-2"></div>
-
-        <nav className="flex flex-col-reverse gap-6 xl:gap-7 2xl:gap-9 items-center flex-grow justify-center">
-          {links
-            .slice()
-            .reverse()
-            .map((link) => {
-              const isActive = isCurrentPage(link.path);
-              return (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  aria-label={link.name}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`vertical-text sidebar-link font-display text-[0.62rem] xl:text-[0.64rem] 2xl:text-[0.7rem] tracking-[0.03em] transition-all duration-300 relative group ${
-                    isActive
-                      ? "sidebar-link-active font-bold"
-                      : "font-semibold text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-        </nav>
-
-        <div className="h-20 xl:h-24 2xl:h-32 w-px bg-primary dark:bg-white/20 my-2"></div>
-      </aside>
     </>
   );
 };
@@ -238,8 +264,16 @@ const ScrollToTop = () => {
 
 export const AppShell = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [soundEnabled, setSoundEnabledState] = useState(true);
+  useEffect(() => {
+    setSoundEnabledState(window.localStorage.getItem(SOUND_ENABLED_KEY) !== "false");
+  }, []);
+  const setSoundEnabled = (enabled: boolean) => {
+    window.localStorage.setItem(SOUND_ENABLED_KEY, String(enabled));
+    setSoundEnabledState(enabled);
+  };
   const { isDark, toggleTheme } = useTheme();
-  useInteractionSounds();
+  useInteractionSounds(soundEnabled);
 
   return (
     <div className="app-shell min-h-screen flex flex-col md:flex-row">
@@ -259,12 +293,9 @@ export const AppShell = () => {
         setMobileMenuOpen={setMobileMenuOpen}
         isDark={isDark}
         toggleTheme={toggleTheme}
+        soundEnabled={soundEnabled}
+        setSoundEnabled={setSoundEnabled}
       />
-
-      {/* Desktop Theme Toggle only (hide on mobile) */}
-      <div className="hidden md:fixed md:top-6 md:right-6 md:z-50 md:block">
-        <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
-      </div>
 
       <ShareMenuFab />
       <RouteMetadata />

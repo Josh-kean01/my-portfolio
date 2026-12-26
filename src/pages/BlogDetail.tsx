@@ -58,7 +58,7 @@ const BlogDetail = () => {
     }).replace(/</g, "\\u003c");
 
     return (
-        <article className="px-6 py-14 md:px-12 lg:px-16 xl:py-16 2xl:py-24">
+        <article className="page-route-gutter py-14 xl:py-16 2xl:py-24">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: structuredData }}

@@ -153,9 +153,6 @@ const Home = () => {
     <div className="home-page">
       <section aria-labelledby="home-hero-title" className="home-hero">
         <div className="home-hero-topline">
-          <Link className="home-monogram" to="/" aria-label="Joshua Adekunle home">
-            JA<span>.</span>
-          </Link>
           <div className="home-hero-date">Independent developer<br />Available for select work</div>
           <div className="home-hero-location">
             <MapPin size={13} aria-hidden="true" />
@@ -225,6 +222,83 @@ const Home = () => {
         <p className="home-manifesto-subline">
           From first sketch to final interaction, I make the web work beautifully.
         </p>
+      </section>
+
+      <section className="home-services" aria-labelledby="home-services-heading">
+        <div className="home-services-heading">
+          <h2 id="home-services-heading">Replace your Engineering Team</h2>
+        </div>
+        <div className="home-services-grid">
+          <article className="home-service-card home-service-card-build">
+            <div className="service-site-preview" aria-hidden="true">
+              <div className="service-browser-bar"><i /><i /><i /><span /></div>
+              <div className="service-site-nav"><b>Studio</b><span>Home</span><span>Work</span><span>About</span><span>Contact</span></div>
+              <div className="service-site-hero">
+                <span>DESIGN THAT WORKS</span>
+                <strong>Make your next move.</strong>
+                <p>A clear website built around what your customers need.</p>
+                <b>Explore the work</b>
+              </div>
+              <div className="service-site-cards"><i /><i /><i /></div>
+            </div>
+            <div className="home-service-copy">
+              <h3>Design and Development</h3>
+              <p>From the first idea to a polished, responsive website, get the design and development your business needs.</p>
+              <Link to="/contact" className="service-card-cta"><span>+</span> Talk about a project</Link>
+            </div>
+          </article>
+
+          <article className="home-service-card home-service-card-iterate">
+            <h3>Regular Updates and Progress Tracking</h3>
+            <p className="service-card-note">Know what is done, what comes next, and when to expect it.</p>
+            <div className="service-progress-visual" aria-hidden="true">
+              <div className="service-progress-ring"><span><b>On track</b></span></div>
+              <div className="service-notification"><small>Notification</small><strong>Revision completed</strong><b>✓</b></div>
+            </div>
+          </article>
+
+          <article className="home-service-card home-service-card-launch">
+            <h3>Hosting, Deployment and Maintenance</h3>
+            <p className="service-launch-note">Your website stays secure, available, and cared for after launch.</p>
+            <div className="service-deploy-map" aria-hidden="true">
+              <span className="service-deploy-node node-one">Site</span>
+              <span className="service-deploy-node node-two">Safe</span>
+              <span className="service-deploy-node node-three">Live</span>
+              <span className="service-deploy-node node-four">Copy</span>
+            </div>
+            <div className="service-deploy-details">
+              <div><b>01</b><span>Secure hosting</span></div>
+              <div><b>02</b><span>Careful launch</span></div>
+              <div><b>03</b><span>Ongoing upkeep</span></div>
+            </div>
+          </article>
+
+          <article className="home-service-card home-service-card-find">
+            <h3>Get found on Google</h3>
+            <p className="service-card-note">Clear pages help customers find the right information.</p>
+            <div className="service-search-preview" aria-hidden="true">
+              <div className="service-search-input"><b>G</b><span>web design and development</span><i>...</i></div>
+              <div className="service-search-result"><b>W</b><span><strong>Your business, clearly online</strong><small>Thoughtful websites built around what your customers are searching for.</small></span></div>
+              <div className="service-search-result second"><b>+</b><span><strong>Explore services</strong><small>Design / Development / Support</small></span></div>
+              <div className="service-search-metrics"><span>Fast pages</span><span>Easy to use</span><span>Search ready</span></div>
+            </div>
+          </article>
+
+          <article className="home-service-card home-service-card-systems">
+            <h3>Components, Dashboards and Everything else</h3>
+            <p className="service-card-note">Useful tools that make everyday work easier to follow.</p>
+            <div className="service-components-preview" aria-hidden="true">
+              <div className="service-component-top"><i /><i /><i /></div>
+              <div className="service-component-grid">
+                <i><b>Overview</b><span>Your work in one view</span></i>
+                <i><b>Insights</b><span>Understand activity</span></i>
+                <i><b>Work queue</b><span>See what comes next</span></i>
+                <i><b>Reports</b><span>Share progress clearly</span></i>
+              </div>
+              <div className="service-component-orb" />
+            </div>
+          </article>
+        </div>
       </section>
 
       <section
@@ -351,24 +425,26 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="home-guide" aria-labelledby="home-guide-heading">
-        <div className="home-guide-copy">
-          <p className="home-guide-eyebrow">A guide for business owners</p>
-          <h2 id="home-guide-heading">Planning a website? Start here.</h2>
-          <p>Plain-language answers about costs, the process, and what to expect before you get started.</p>
-        </div>
-        <Link to="/guide" className="home-guide-link">
-          <span className="home-guide-count"><strong>09</strong><span>topics · 45 answers</span></span>
-          <span className="home-guide-action">Explore the guide <ArrowUpRight size={16} aria-hidden="true" /></span>
-        </Link>
-      </section>
+      <div className="home-last-sections">
+        <section className="home-guide" aria-labelledby="home-guide-heading">
+          <div className="home-guide-copy">
+            <p className="home-guide-eyebrow">A guide for business owners</p>
+            <h2 id="home-guide-heading">Planning a website? Start here.</h2>
+            <p>Plain-language answers about costs, the process, and what to expect before you get started.</p>
+          </div>
+          <Link to="/guide" className="home-guide-link">
+            <span className="home-guide-count"><strong>09</strong><span>topics · 45 answers</span></span>
+            <span className="home-guide-action">Explore the guide <ArrowUpRight size={16} aria-hidden="true" /></span>
+          </Link>
+        </section>
 
-      <PageClosingCta
-        heading="Have a project in mind?"
-        description="Tell me what you’re building, and we can figure out the right next step."
-        label="Start a conversation"
-        href="/contact"
-      />
+        <PageClosingCta
+          heading="Have a project in mind?"
+          description="Tell me what you’re building, and we can figure out the right next step."
+          label="Start a conversation"
+          href="/contact"
+        />
+      </div>
 
     </div>
   );

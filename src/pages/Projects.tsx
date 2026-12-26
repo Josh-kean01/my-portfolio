@@ -126,7 +126,7 @@ const Projects = () => {
   };
 
   return (
-    <div className="page-cta-gutter px-6 pt-16 pb-0 md:px-12 lg:px-16 xl:pt-16 2xl:pt-24">
+    <div className="page-cta-gutter pt-16 pb-0 xl:pt-16 2xl:pt-24">
       <header className="mb-10 xl:mb-12 2xl:mb-16">
         <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-5xl 2xl:text-7xl font-display font-bold mb-4 2xl:mb-6 tracking-tight text-primary dark:text-white">
           Selected Projects

@@ -34,7 +34,7 @@ const ProjectDetail = () => {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
-    <div className="project-detail-page page-cta-gutter px-6 pt-16 pb-0 md:px-12 lg:px-16 xl:pt-16 2xl:pt-24">
+    <div className="project-detail-page page-cta-gutter pt-16 pb-0 xl:pt-16 2xl:pt-24">
       <Link
         to="/projects"
         className="project-detail-back inline-flex items-center gap-2 text-gray-500 hover:text-primary dark:hover:text-white mb-8 2xl:mb-12 transition-colors"

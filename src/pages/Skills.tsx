@@ -132,7 +132,7 @@ const Skills = () => {
   };
 
   return (
-  <div className="page-cta-gutter px-6 pt-24 pb-0 md:px-12 lg:px-16">
+  <div className="page-cta-gutter pt-24 pb-0">
     <header className="mb-20">
       <h1 className="mb-6 font-display text-4xl font-light text-gray-400 md:text-6xl">
         Expertise &amp; <br />
