@@ -712,6 +712,7 @@ const Lanyard = ({
   size = 0.6,
   anchor = 'center',
   strapLength = 0.5,
+  cardBottomGap = null,
   strapImage,
   strapColor = '#111111',
   strapWidth = 0.65,
@@ -740,6 +741,7 @@ const Lanyard = ({
     size,
     anchor,
     strapLength,
+    cardBottomGap,
     strapImage,
     strapColor,
     strapWidth,
@@ -930,7 +932,19 @@ const Lanyard = ({
       foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
       const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
       const anchorY = viewHeight / 2 + 0.2;
-      const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
+      let cardTopRatio = mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
+      if (Number.isFinite(s.cardBottomGap)) {
+        const hero = container.closest('.home-hero');
+        const heroBounds = hero?.getBoundingClientRect();
+        const containerBounds = container.getBoundingClientRect();
+        const gap = Math.max(0, s.cardBottomGap);
+        const targetBottom = heroBounds
+          ? heroBounds.height - gap + heroBounds.top - containerBounds.top
+          : view.height - gap;
+        const targetBottomRatio = targetBottom / Math.max(1, containerBounds.height);
+        cardTopRatio = targetBottomRatio - layout.height / viewHeight;
+      }
+      const cardTop = viewHeight / 2 - viewHeight * cardTopRatio;
       const hangTop = cardTop + (layout.hangY - layout.height / 2);
       sim.anchor.set(anchorX, anchorY, 0);
       configureSimulation(sim, layout, anchorY - hangTop);
@@ -956,13 +970,13 @@ const Lanyard = ({
         ring.position.set(0, layout.ringY, 0);
         applied.framingKey = '';
       }
-      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}`;
+      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${s.cardBottomGap}|${view.width}|${view.height}`;
       if (framingKey !== applied.framingKey) {
         frameView();
         if (!placed) {
           placeHanging(sim, layout, s.intro && !reducedMotion);
           placed = true;
-        } else if (layoutKey !== applied.layoutKey) {
+        } else {
           placeHanging(sim, layout, false);
         }
       }

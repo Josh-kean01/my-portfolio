@@ -171,6 +171,7 @@ const Sidebar = ({
       <header className={`site-topbar${topbarHidden && !mobileMenuOpen ? " is-hidden" : ""}`}>
         <div className="site-topbar-group site-topbar-main">
           <Noise />
+          <Link to="/" aria-label="Joshua Adekunle home" className="site-topbar-mobile-brand">JA<span>.</span></Link>
           <nav className="site-topbar-nav" aria-label="Main navigation">
             {links.filter((link) => link.name !== "Contact").map((link) => (
               <Link

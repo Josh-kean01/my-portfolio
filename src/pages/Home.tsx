@@ -170,7 +170,7 @@ const Home = () => {
               finish="metallic"
               metal="graphite"
               size={0.64}
-              strapLength={isMobile ? 0.9 : 0.58}
+              cardBottomGap={64}
               strapColor={isDark ? "#e8e8e8" : "#121418"}
               strapWidth={0.72}
               gravity={0.85}

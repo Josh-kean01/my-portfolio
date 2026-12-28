@@ -11,6 +11,7 @@ type LanyardProps = {
   size?: number;
   anchor?: "left" | "center" | "right";
   strapLength?: number;
+  cardBottomGap?: number;
   strapImage?: string;
   strapColor?: string;
   strapWidth?: number;
